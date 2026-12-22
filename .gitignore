@@ -1,0 +1,14 @@
+node_modules/
+dist/
+docs/
+.grok/
+.vercel/
+.netlify/
+.env
+.env.*
+!.env.example
+screenshots/*
+!screenshots/.gitkeep
+startup.sh
+AGENTS.md
+.node_modules.lock
