@@ -15,7 +15,7 @@ The app listens on port 8080. No `.env` file is required in this environment.
 - Preview uses an embedded Postgres (PGLite) and real sign-in.
 - Deploy injects `DATABASE_URL` and auth credentials. Migrations in `migrations/` apply on build.
 
-Email and password, Google, and X are the sign-in methods.
+Email and password are enabled. Google and X require deployment OAuth credentials.
 
 ## Deploy to Netlify
 
@@ -29,9 +29,9 @@ these environment variables in the Netlify site before deploying:
 - `VITE_AUTH_ENABLED=true` — enables sign-in in the built client.
 
 Email/password sign-in works without OAuth credentials. To enable Google or X,
-also configure the per-app `GROK_AUTH_CLIENT_ID` and
-`GROK_AUTH_CLIENT_SECRET`; do not use the sandbox preview credentials on a
-public deployment.
+configure the per-app `GROK_AUTH_CLIENT_ID` and `GROK_AUTH_CLIENT_SECRET`, then
+set `VITE_GROK_OAUTH_ENABLED=true`; do not use the sandbox preview credentials
+on a public deployment.
 
 ## Schema
 

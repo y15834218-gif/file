@@ -5,7 +5,13 @@ import { ThemeToggle } from "@/components/theme";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { authClient, authEnabled, GROK_PROVIDERS, signIn } from "@/lib/auth/client";
+import {
+  authClient,
+  authEnabled,
+  GROK_PROVIDERS,
+  oauthEnabled,
+  signIn,
+} from "@/lib/auth/client";
 import { RedirectToSignIn } from "@/lib/auth/gates";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import { credentialsSchema, fieldErrors } from "@/lib/taskflow/schemas";
@@ -144,14 +150,15 @@ function LoginForm() {
         >
           {mode === "up" ? "Already have an account? Sign in" : "New here? Create an account"}
         </button>
-        <div className="my-6 flex items-center gap-3 text-xs tracking-wide text-muted uppercase">
-          <span className="h-px flex-1 bg-line" />
-          Or
-          <span className="h-px flex-1 bg-line" />
-        </div>
-        <div className="space-y-2">
-          {authEnabled
-            ? GROK_PROVIDERS.map((provider) => (
+        {authEnabled && oauthEnabled ? (
+          <>
+            <div className="my-6 flex items-center gap-3 text-xs tracking-wide text-muted uppercase">
+              <span className="h-px flex-1 bg-line" />
+              Or
+              <span className="h-px flex-1 bg-line" />
+            </div>
+            <div className="space-y-2">
+              {GROK_PROVIDERS.map((provider) => (
                 <Button
                   key={provider.providerId}
                   variant="secondary"
@@ -164,9 +171,10 @@ function LoginForm() {
                 >
                   Continue with {provider.label}
                 </Button>
-              ))
-            : null}
-        </div>
+              ))}
+            </div>
+          </>
+        ) : null}
       </div>
     </main>
   );

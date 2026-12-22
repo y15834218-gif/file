@@ -37,6 +37,9 @@ export const authClient = createAuthClient({
  */
 export const authEnabled = import.meta.env.VITE_AUTH_ENABLED !== "false";
 
+/** OAuth buttons are shown only when the deployment has configured a broker client. */
+export const oauthEnabled = import.meta.env.VITE_GROK_OAUTH_ENABLED === "true";
+
 /** The upstream providers to render sign-in buttons for. */
 export { GROK_PROVIDERS };
 
